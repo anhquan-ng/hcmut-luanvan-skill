@@ -1,0 +1,285 @@
+% =====================================================================
+%  KHUNG LUẬN VĂN THẠC SĨ — Trường Đại học Bách Khoa, ĐHQG TP.HCM
+%  Biên dịch:  latexmk main.tex      (pdfLaTeX + vntex; latexmkrc đã chọn pdfLaTeX)
+%              (hoặc: pdflatex main → bibtex main → pdflatex main → pdflatex main)
+%  Overleaf:   Compiler: pdfLaTeX (mặc định)
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------- Thông tin luận văn (CHỈ SỬA Ở ĐÂY) ----------------
+\newcommand{\dhqg}{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+\newcommand{\truong}{TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+\newcommand{\khoaTen}{<TÊN KHOA, VD: ĐIỆN -- ĐIỆN TỬ>}
+\newcommand{\loaiLV}{LUẬN VĂN THẠC SĨ}
+\newcommand{\tenDeTaiVN}{<Tên đề tài tiếng Việt>}
+\newcommand{\tenDeTaiEN}{<English thesis title>}
+\newcommand{\gvhd}{<HỌC HÀM, HỌC VỊ. HỌ TÊN CÁN BỘ HƯỚNG DẪN>}
+\newcommand{\hvth}{<HỌ VÀ TÊN HỌC VIÊN>}
+\newcommand{\mshv}{<MSHV>}
+\newcommand{\ngaySinh}{<dd/mm/yyyy>}
+\newcommand{\noiSinh}{<Nơi sinh>}
+\newcommand{\nganh}{<Tên ngành>}
+\newcommand{\maNganh}{<Mã ngành>}
+\newcommand{\ngayBatDau}{<dd/mm/yyyy>}
+\newcommand{\ngayHoanThanh}{<dd/mm/yyyy>}
+\newcommand{\namBaoVe}{<yyyy>}
+\newcommand{\noiThoiGian}{Thành phố Hồ Chí Minh, tháng <mm> năm <yyyy>}
+% Bản IN HOA cho trang bìa, ngắt dòng bằng \\ :
+\newcommand{\hvthHoa}{<HỌ VÀ TÊN HỌC VIÊN>}
+\newcommand{\tenDeTaiVNHoa}{<TÊN ĐỀ TÀI TIẾNG VIỆT>\\<DÒNG 2>}
+\newcommand{\tenDeTaiENHoa}{<ENGLISH THESIS TITLE>\\<LINE 2>}
+% Tiêu đề ngắn ở đầu mỗi trang nội dung (tối đa 2 dòng):
+\newcommand{\tieudeNgan}{<Tên đề tài, dòng 1>\\<dòng 2>}
+
+% ---------------- Trang, phông chữ ----------------
+% Lề: trái 4 cm, phải 2,5 cm, trên 3 cm, dưới 2,5 cm; 12pt, giãn dòng 1,5.
+\usepackage[a4paper,left=4cm,right=2.5cm,top=3cm,bottom=2.5cm,headheight=32pt,headsep=0.55cm,footskip=0.9cm]{geometry}
+% Phông như template: pdfLaTeX + vntex mặc định (Computer Modern tiếng Việt: VNR12/VNBX12), công thức CM
+\usepackage[utf8,nocaptions]{vietnam}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,mathtools,bm}
+\setlength{\emergencystretch}{2em}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs,array,tabularx,multirow,longtable}
+\usepackage{float}
+\usepackage{rotating}
+\usepackage{placeins}
+\usepackage{needspace}
+
+\newcommand{\ghichubang}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize\raggedright #1\end{minipage}}
+\newcommand{\bangso}[1]{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}}
+\newcommand{\hetbangso}{\end{tabular*}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\textfloatsep}{20pt plus 4pt minus 3pt}
+\setlength{\floatsep}{18pt plus 3pt minus 3pt}
+\setlength{\intextsep}{18pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.76}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.67}
+\widowpenalty=5000
+\clubpenalty=5000
+\usepackage[table]{xcolor}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing,3d,shadows}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[labelsep=period,font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{indentfirst}   % template thụt đầu dòng cả đoạn đầu sau tiêu đề
+\usepackage[unicode,hidelinks]{hyperref}   % không vẽ khung đỏ/xanh quanh liên kết
+\urlstyle{same}
+\newcommand{\doi}[1]{doi:~\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\usepackage{bookmark}
+
+% ---------------- Tiếng Việt cho các nhãn ----------------
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH SÁCH HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH SÁCH BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
+\captionsetup[figure]{name=Hình}
+\captionsetup[table]{name=Bảng,position=top}
+
+% ---------------- Tiêu đề chương giống mẫu ----------------
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter.}{0.5em}{}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\Large\bfseries\centering}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{26pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1.2em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+% tiêu đề nhỏ không đánh số: đậm, cỡ chữ thường, trên một dòng riêng (như "Tầng Convolution" trong template)
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{2.2ex plus .5ex minus .2ex}{0.6ex}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------------- Header, footer ----------------
+\fancypagestyle{noidung}{%
+  \fancyhf{}%
+  \fancyhead[C]{\small\itshape\begin{tabular}[b]{@{}c@{}}\tieudeNgan\end{tabular}}%
+  \fancyfoot[L]{\small\itshape Luận văn Thạc sĩ}%
+  \fancyfoot[R]{\small Trang \thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyhead[C]{\small\itshape\begin{tabular}[b]{@{}c@{}}\tieudeNgan\end{tabular}}%
+  \fancyfoot[L]{\small\itshape Luận văn Thạc sĩ}\fancyfoot[R]{\small Trang \thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ---------------- Ký hiệu toán ----------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SOthree}{\mathrm{SO}(3)}
+\newcommand{\SEthree}{\mathrm{SE}(3)}
+\newcommand{\so}{\mathfrak{so}(3)}
+\newcommand{\se}{\mathfrak{se}(3)}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\sk}[1]{\left[#1\right]_{\times}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\bomega}{\boldsymbol{\omega}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\newcommand{\bLambda}{\boldsymbol{\Lambda}}
+\newcommand{\bphi}{\boldsymbol{\phi}}
+\newcommand{\bdelta}{\boldsymbol{\delta}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bepsilon}{\boldsymbol{\epsilon}}
+% Phụ lục chứng minh
+\newcommand{\chungminh}{\textit{Chứng minh.}}
+\newcommand{\hetcm}{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil$\square$\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Trang Lời cam đoan / Lời cảm ơn / Tóm tắt nội dung (giống template)
+% Tuỳ chọn [giua]: đặt nội dung giữa trang (template làm vậy với Lời cảm ơn và Tóm tắt nội dung).
+\newcommand{\trangdauvfill}{}
+\newenvironment{trangdau}[2][]{%
+  \clearpage\thispagestyle{noidung}%
+  \ifstrequal{#1}{giua}{\renewcommand{\trangdauvfill}{\vspace*{\fill}}}{\renewcommand{\trangdauvfill}{}}%
+  \trangdauvfill
+  \begin{center}{\Large\bfseries #2}\end{center}\vspace{4pt}}%
+  {\trangdauvfill\clearpage}
+
+% Khung thuật toán đơn giản (không cần gói algorithm)
+\newcounter{algo}[chapter]
+\renewcommand{\thealgo}{\thechapter.\arabic{algo}}
+\newtcolorbox{algobox}[1]{unbreakable,colback=white,colframe=black!70,boxrule=0.5pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\normalsize,
+  coltitle=black,colbacktitle=black!8,before upper={\small},
+  title={Thuật toán~\thealgo. #1}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =====================================================================
+% Trang bìa
+% =====================================================================
+% Bìa đặt theo toạ độ đo trên template (pt, tính từ góc trên trái trang A4).
+\newcommand{\Pt}[2]{([xshift=#1pt,yshift=-#2pt]current page.north west)}
+% Cỡ chữ theo Biểu mẫu 4: cơ quan 12, trường 13 đậm, họ tên 16 đậm, tên đề tài 20 đậm,
+% chuyên ngành và mã ngành 16, LUẬN VĂN THẠC SĨ 20 đậm, nơi và thời gian 13.
+\newcommand{\coBia}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\veBia}{\singlespacing
+\begin{tikzpicture}[remember picture,overlay,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \draw[line width=0.5pt] \Pt{105}{70} rectangle \Pt{533}{776};
+  \node[anchor=north,font=\coBia{12}{15}] at \Pt{319}{90} {\dhqg};
+  \node[anchor=north,font=\coBia{13}{16}\bfseries] at \Pt{319}{109} {\truong};
+  \draw[line width=0.4pt] \Pt{279}{134} -- \Pt{359}{134};
+  \node[anchor=north,font=\coBia{16}{20}\bfseries] at \Pt{319}{205} {\hvthHoa};
+  \node[anchor=north,align=center,font=\coBia{20}{26}\bfseries] at \Pt{319}{280} {\tenDeTaiVNHoa};
+  \node[anchor=north,align=center,font=\coBia{13}{17}\bfseries] at \Pt{319}{450} {\tenDeTaiENHoa};
+  \node[anchor=north,align=center,font=\coBia{16}{28}] at \Pt{319}{540}
+    {Chuyên ngành:\hspace{24pt}\nganh\\ Mã số:\hspace{70pt}\maNganh};
+  \node[anchor=north,font=\coBia{20}{24}\bfseries] at \Pt{319}{645} {\loaiLV};
+  \node[anchor=north,font=\coBia{13}{16}] at \Pt{319}{742} {\noiThoiGian};
+\end{tikzpicture}}
+% Trang bìa và trang 1 (nội dung giống nhau theo Biểu mẫu 4)
+\begin{titlepage}
+\veBia
+\end{titlepage}
+\begin{titlepage}
+\veBia
+\end{titlepage}
+
+% Trang 2 (Biểu mẫu 4) và tờ nhiệm vụ (Biểu mẫu 5)
+\input{chapters/00_bieumau}
+
+% =====================================================================
+% Phần đầu
+% =====================================================================
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{noidung}
+\input{chapters/00_phandau}
+\phantomsection
+\pdfbookmark[0]{Mục lục}{toc}
+\begingroup
+\small\singlespacing
+\makeatletter
+\patchcmd{\l@chapter}{1.0em}{.45em}{}{}
+\makeatother
+\tableofcontents
+\clearpage
+\normalsize\setstretch{1.12}
+\listoffigures
+\listoftables
+\endgroup
+\input{chapters/00_kyhieu}
+
+% =====================================================================
+% Nội dung chính
+% =====================================================================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{noidung}
+
+\input{chapters/01_tongquan}
+\input{chapters/02_cosolythuyet}
+\input{chapters/03_phuongphap}
+\input{chapters/04_thucnghiem}
+\input{chapters/05_ketluan}
+\input{chapters/98_congtrinh}
+
+% =====================================================================
+\cleardoublepage
+\bibliographystyle{ieeetr}
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\begingroup\raggedright
+\setstretch{1.12}
+\bibliography{refs}
+\endgroup
+
+% =====================================================================
+% Phụ lục
+% =====================================================================
+\cleardoublepage
+\appendix
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+\input{chapters/PL_A_chungminh}
+\input{chapters/PL_B_baibao}
+
+\input{chapters/99_lylich}
+
+\end{document}

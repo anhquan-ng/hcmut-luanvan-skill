@@ -1,0 +1,88 @@
+% =====================================================================
+% Biểu mẫu sau trang bìa (Trường Đại học Bách Khoa; đối chiếu mẫu mới nhất của Phòng Đào tạo):
+%   Trang 2: Công trình được hoàn thành tại... (Biểu mẫu 4)
+%   Trang 3: Nhiệm vụ luận văn thạc sĩ (Biểu mẫu 5)
+% Khi đã có bản chính có chữ ký: scan thành PDF, đặt vào bieumau/ với tên
+%   congtrinh.pdf, nhiemvu.pdf -> bản scan tự động thay cho trang dựng lại bên dưới.
+% =====================================================================
+\newcommand{\bieumau}[2]{\IfFileExists{bieumau/#1.pdf}{\includepdf[pages=-]{bieumau/#1.pdf}}{#2}}
+\newcommand{\cham}{\dotfill}
+\newcommand{\goiychuky}{\par\vspace{2pt}{\leftskip=0pt\rightskip=0pt\centering (Ghi rõ họ, tên, học hàm, học vị và chữ ký)\par}}
+
+% =====================================================================
+% Trang 2 (Biểu mẫu 4)
+% =====================================================================
+\bieumau{congtrinh}{%
+\clearpage\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=0.5pt] \Pt{105}{70} rectangle \Pt{533}{776};
+\end{tikzpicture}%
+{\setstretch{1.25}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+\leftskip=8pt\rightskip=8pt\par\vspace{-0.75cm}
+{\leftskip=0pt\rightskip=0pt\centering\textbf{CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI}\\ \textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA - ĐHQG - HCM}\par}
+\vspace{0.6cm}
+Cán bộ hướng dẫn khoa học: \gvhd\ \cham\goiychuky
+\vspace{1.25cm}
+Cán bộ chấm nhận xét 1: \cham\goiychuky
+\vspace{1.25cm}
+Cán bộ chấm nhận xét 2: \cham\goiychuky
+\vspace{1.25cm}
+Luận văn thạc sĩ được bảo vệ tại Trường Đại học Bách Khoa, ĐHQG Tp.~HCM ngày \dots{} tháng \dots{} năm \namBaoVe.\par
+\vspace{0.35cm}
+Thành phần Hội đồng đánh giá luận văn thạc sĩ gồm:\par
+(Ghi rõ họ, tên, học hàm, học vị của Hội đồng chấm bảo vệ luận văn thạc sĩ)\par
+\foreach \k/\v in {1/Chủ tịch,2/Thư ký,3/Nhận xét 1,4/Nhận xét 2,5/Uỷ viên}{\vspace{0.3cm}\k. \v: \cham\par}
+\vspace{0.35cm}
+Xác nhận của Chủ tịch Hội đồng đánh giá LV và Trưởng Khoa quản lý chuyên ngành sau khi luận văn đã được sửa chữa (nếu có).\par
+\vspace{0.45cm}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.47\textwidth}@{}>{\centering\arraybackslash}p{0.47\textwidth}@{}}
+  \textbf{CHỦ TỊCH HỘI ĐỒNG} & \textbf{TRƯỞNG KHOA}\\
+  & \textbf{\khoaTen}
+\end{tabular}\par}
+\clearpage}
+
+% =====================================================================
+% Trang 3: Nhiệm vụ luận văn thạc sĩ (Biểu mẫu 5)
+% =====================================================================
+\newgeometry{left=3cm,right=2cm,top=1.8cm,bottom=1.8cm,headheight=0pt,headsep=0pt,footskip=0pt}
+\bieumau{nhiemvu}{%
+\clearpage\thispagestyle{empty}
+{\singlespacing\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+\begin{tabular}[t]{@{}>{\centering\arraybackslash}p{0.42\textwidth}@{}>{\centering\arraybackslash}p{0.58\textwidth}@{}}
+  \footnotesize ĐẠI HỌC QUỐC GIA & \footnotesize\textbf{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}\\[2pt]
+  \footnotesize THÀNH PHỐ HỒ CHÍ MINH & \footnotesize\textbf{Độc lập - Tự do - Hạnh phúc}\\[-5pt]
+  & \rule{4.6cm}{0.4pt}\\[-7pt]
+  \footnotesize\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA} &\\[-5pt]
+  \rule{3.6cm}{0.4pt} &
+\end{tabular}\par
+\vspace{0.75cm}
+{\centering\large\textbf{NHIỆM VỤ LUẬN VĂN THẠC SĨ}\par}
+\vspace{0.65cm}
+\setlength{\lineskip}{4pt}\setstretch{1.28}%
+\makebox[0.60\textwidth][s]{Họ và tên học viên: \hvth\ \cham}\makebox[0.40\textwidth][s]{Mã số học viên: \mshv\ \cham}\par
+\makebox[0.60\textwidth][s]{Ngày, tháng, năm sinh: \ngaySinh\ \cham}\makebox[0.40\textwidth][s]{Nơi sinh: \noiSinh\ \cham}\par
+\makebox[0.60\textwidth][s]{Ngành: \nganh\ \cham}\makebox[0.40\textwidth][s]{Mã ngành: \maNganh\ \cham}\par
+\vspace{5pt}
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=0.95cm,labelwidth=0.8cm,labelsep=0.15cm,align=left,itemsep=6pt,topsep=0pt,parsep=0pt]
+  \item \textbf{TÊN ĐỀ TÀI:} \tenDeTaiVN\par
+    (\tenDeTaiEN)
+  \item \textbf{NHIỆM VỤ VÀ NỘI DUNG:}
+    \begin{itemize}[label=--,leftmargin=0.45cm,itemsep=2pt,topsep=2pt,parsep=0pt]
+      \item <Nhiệm vụ 1>
+      \item <Nhiệm vụ 2>
+      \item <Nhiệm vụ 3>
+    \end{itemize}
+  \item \textbf{THỜI GIAN THỰC HIỆN ĐỀ TÀI:} \ngayBatDau
+  \item \textbf{NGÀY HOÀN THÀNH NHIỆM VỤ:} \ngayHoanThanh
+  \item \textbf{CÁN BỘ HƯỚNG DẪN:} \gvhd
+\end{enumerate}
+\vspace{0.7cm}
+\setstretch{1.1}%
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.45\textwidth}@{}>{\centering\arraybackslash}p{0.55\textwidth}@{}}
+  & \dots\dots\dots\dots\dots, ngày \dots{} tháng \dots{} năm 20\dots\\[4pt]
+  \textbf{CÁN BỘ HƯỚNG DẪN} & \textbf{TRƯỞNG KHOA}\\
+  \textit{(Ký và ghi rõ họ tên)} & \textit{(Ký và ghi rõ họ tên)}
+\end{tabular}\par
+}
+\clearpage}
+\restoregeometry

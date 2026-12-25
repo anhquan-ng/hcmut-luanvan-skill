@@ -1,0 +1,2 @@
+# Biên dịch bằng pdfLaTeX (giống template, nhanh, vừa giới hạn thời gian của Overleaf miễn phí)
+$pdf_mode = 1;
